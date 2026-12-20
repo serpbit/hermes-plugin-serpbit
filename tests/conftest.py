@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover - environment guidance only
 
 KEY = "sb_live_" + "a" * 32
 ENV = ("SERPBIT_API_KEY", "SERPBIT_COUNTRY", "SERPBIT_LANGUAGE", "SERPBIT_PLATFORM", "SERPBIT_PROFILE",
-       "SERPBIT_TTL", "SERPBIT_API_URL")
+       "SERPBIT_PROFILE_SAVE", "SERPBIT_SOLVE_CAPTCHAS", "SERPBIT_TTL", "SERPBIT_API_URL")
 
 
 def _load_package():

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 KEY_ENV = "SERPBIT_API_KEY"
 KEYS_URL = "https://app.serpbit.com/keys"
@@ -41,7 +41,8 @@ def api_url(raw: Optional[str]) -> str:
         parts = urlsplit(value)
     except ValueError:
         raise ValueError("SERPBIT_API_URL must be an https URL.") from None
-    if parts.scheme != "https" or not parts.hostname or parts.username or parts.query or parts.fragment:
+    if (parts.scheme != "https" or not parts.hostname or parts.username is not None or parts.password is not None
+            or parts.query or parts.fragment):
         raise ValueError("SERPBIT_API_URL must be an https URL without credentials, a query or a fragment.")
     return value
 

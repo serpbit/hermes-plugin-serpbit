@@ -4,7 +4,11 @@ Each Hermes browser task opens one session: a hosted Chrome on a residential con
 you pick. Hermes drives it over the session's CDP socket and ends it when the task ends. Serpbit bills
 the traffic a session moves, not the time it is open.
 
-    POST   /v1/browser/sessions        {"client": "cdp", "engine": "chrome", "country": ..., ...}
+The two options with a cost or a lasting effect are always sent, never left to Serpbit's defaults:
+solve_captchas (on unless SERPBIT_SOLVE_CAPTCHAS=false; each solve is billed as 1 MB of traffic) and, with
+a saved profile, persist (off unless SERPBIT_PROFILE_SAVE=true, so a session does not change the profile).
+
+    POST   /v1/browser/sessions        {"client": "cdp", "engine": "chrome", "solve_captchas": true, ...}
     DELETE /v1/browser/sessions/{id}
 """
 
@@ -38,9 +42,19 @@ def _setting(name: str) -> str:
     return (get_secret(name) or "").strip()
 
 
+def _flag(name: str, default: bool) -> bool:
+    value = _setting(name).lower()
+    if not value:
+        return default
+    if value not in ("true", "false"):
+        raise ValueError(f"{name} must be true or false.")
+    return value == "true"
+
+
 def _session_body() -> dict[str, Any]:
     """The session to ask for, from the optional SERPBIT_* settings. Bad values raise ValueError."""
-    body: dict[str, Any] = {"client": "cdp", "engine": "chrome"}
+    body: dict[str, Any] = {"client": "cdp", "engine": "chrome",
+                            "solve_captchas": _flag("SERPBIT_SOLVE_CAPTCHAS", True)}
     country = _api.country(_setting("SERPBIT_COUNTRY"))
     if country:
         body["country"] = country
@@ -50,10 +64,14 @@ def _session_body() -> dict[str, Any]:
             raise ValueError("SERPBIT_PLATFORM must be linux, windows or macos.")
         body["platform"] = platform
     profile = _setting("SERPBIT_PROFILE")
+    save = _flag("SERPBIT_PROFILE_SAVE", False)
     if profile:
         if not _PROFILE.fullmatch(profile):
             raise ValueError("SERPBIT_PROFILE must be a saved profile's id, such as p_...")
         body["profile"] = profile
+        body["persist"] = save
+    elif save:
+        raise ValueError("SERPBIT_PROFILE_SAVE=true needs SERPBIT_PROFILE, the profile to save to.")
     ttl = _setting("SERPBIT_TTL")
     if ttl:
         seconds = int(ttl) if ttl.isdigit() else 0

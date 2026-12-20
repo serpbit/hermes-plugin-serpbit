@@ -43,6 +43,13 @@ Each Hermes browser task opens one Serpbit session and ends it when the task end
 the same way it drives a local Chrome. A session ends by itself after its time to live (15 minutes unless you set
 `SERPBIT_TTL`) or after 10 idle minutes. When a session has ended, Hermes opens a new one on its next browser call.
 
+- **CAPTCHAs.** The browser solves a Cloudflare Turnstile or reCAPTCHA v2 widget that is still unsolved a few seconds
+  after it shows. Each solve is billed as 1 MB of traffic, only when the page takes the answer. Set
+  `SERPBIT_SOLVE_CAPTCHAS=false` to leave CAPTCHAs to the agent.
+- **Saved profiles.** With `SERPBIT_PROFILE`, a session starts from that profile's cookies and logins. By default it
+  does not save them back, so a Hermes task never changes the profile. Set `SERPBIT_PROFILE_SAVE=true` to save the
+  session's cookies and logins into the profile when the session ends.
+
 ## Options
 
 Optional. Set them next to the key.
@@ -53,6 +60,8 @@ Optional. Set them next to the key.
 | `SERPBIT_LANGUAGE` | Language of the search results | `de` |
 | `SERPBIT_PLATFORM` | What the browser presents: `linux`, `windows` or `macos` | `windows` |
 | `SERPBIT_PROFILE` | A saved browser profile to start from (cookies, logins), by id | `p_...` |
+| `SERPBIT_PROFILE_SAVE` | `true` saves the session's cookies and logins back into that profile at the end (default `false`) | `true` |
+| `SERPBIT_SOLVE_CAPTCHAS` | `false` stops the browser solving Turnstile and reCAPTCHA v2 widgets (default `true`) | `false` |
 | `SERPBIT_TTL` | Session time to live in seconds, up to 86400 | `1800` |
 | `SERPBIT_API_URL` | Another API address (https only), for testing | `https://api.serpbit.com` |
 
@@ -63,6 +72,10 @@ Optional. Set them next to the key.
   browser then loads the pages Hermes asks for through Serpbit's residential exits.
 - **Your data.** Serpbit receives your search queries and, through the browser, the pages Hermes opens and what it
   types into them. Serpbit's privacy policy: [serpbit.com/privacy](https://serpbit.com/privacy/).
+- **CAPTCHA solving.** On by default: Serpbit's browser solves Turnstile and reCAPTCHA v2 widgets through a
+  CAPTCHA-solving service, and each solve is billed as 1 MB of traffic. `SERPBIT_SOLVE_CAPTCHAS=false` turns it off.
+- **Saved profiles.** Read only by default. Cookies and logins are written back to a saved profile on Serpbit's side
+  only with `SERPBIT_PROFILE_SAVE=true`.
 - **Your key.** Read through Hermes' secret scope (`agent.secret_scope.get_secret`), sent only to Serpbit's API as a
   bearer token, and removed from every error message. The plugin never stores it.
 - **Logs.** The plugin logs a query's length, not the query, and never logs the browser's connect address, which

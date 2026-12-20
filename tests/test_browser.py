@@ -50,7 +50,7 @@ def test_create_opens_a_chrome_session(provider, api, with_key):
     call = api.calls[0]
     assert call["method"] == "POST"
     assert call["url"] == "https://api.serpbit.com/v1/browser/sessions"
-    assert call["json"] == {"client": "cdp", "engine": "chrome"}
+    assert call["json"] == {"client": "cdp", "engine": "chrome", "solve_captchas": True}
     assert call["headers"]["Authorization"] == f"Bearer {KEY}"
     assert call["headers"]["User-Agent"].startswith("hermes-plugin-serpbit/")
     assert info == {
@@ -72,8 +72,29 @@ def test_create_sends_the_options(provider, api, with_key, monkeypatch):
     provider.create_session("t1")
     call = api.calls[0]
     assert call["url"] == "https://api.example.test/v1/browser/sessions"
-    assert call["json"] == {"client": "cdp", "engine": "chrome", "country": "de", "platform": "windows",
-                            "profile": "p_7Kq2", "ttl_s": 900}
+    assert call["json"] == {"client": "cdp", "engine": "chrome", "solve_captchas": True, "country": "de",
+                            "platform": "windows", "profile": "p_7Kq2", "persist": False, "ttl_s": 900}
+
+
+@pytest.mark.parametrize("captchas,save,expected", [
+    ("false", "", {"solve_captchas": False, "persist": False}),
+    ("TRUE", "true", {"solve_captchas": True, "persist": True}),
+    ("", "False", {"solve_captchas": True, "persist": False}),
+])
+def test_captchas_and_profile_save_are_sent(provider, api, with_key, monkeypatch, captchas, save, expected):
+    monkeypatch.setenv("SERPBIT_PROFILE", "p_7Kq2")
+    monkeypatch.setenv("SERPBIT_SOLVE_CAPTCHAS", captchas)
+    monkeypatch.setenv("SERPBIT_PROFILE_SAVE", save)
+    api.reply(201, SESSION)
+    provider.create_session("t1")
+    body = api.calls[0]["json"]
+    assert {k: body[k] for k in expected} == expected
+
+
+def test_no_persist_without_a_profile(provider, api, with_key):
+    api.reply(201, SESSION)
+    provider.create_session("t1")
+    assert "persist" not in api.calls[0]["json"]
 
 
 @pytest.mark.parametrize("name,value,message", [
@@ -85,6 +106,11 @@ def test_create_sends_the_options(provider, api, with_key, monkeypatch):
     ("SERPBIT_TTL", "86401", "SERPBIT_TTL"),
     ("SERPBIT_API_URL", "http://api.serpbit.com", "https"),
     ("SERPBIT_API_URL", "https://user:pw@api.serpbit.com", "credentials"),
+    ("SERPBIT_API_URL", "https://:pw@api.serpbit.com", "credentials"),
+    ("SERPBIT_API_URL", "https://@api.serpbit.com", "credentials"),
+    ("SERPBIT_SOLVE_CAPTCHAS", "off", "SERPBIT_SOLVE_CAPTCHAS must be true or false"),
+    ("SERPBIT_PROFILE_SAVE", "yes", "SERPBIT_PROFILE_SAVE must be true or false"),
+    ("SERPBIT_PROFILE_SAVE", "true", "needs SERPBIT_PROFILE"),
 ])
 def test_bad_options_fail_before_any_call(provider, api, with_key, monkeypatch, name, value, message):
     monkeypatch.setenv(name, value)

@@ -1,6 +1,6 @@
 # hermes-plugin-serpbit
 
-[Serpbit](https://serpbit.com/) for [Hermes Agent](https://github.com/NousResearch/hermes-agent). One plugin, two
+[Serpbit](https://serpbit.com/?ref=github-hermes) for [Hermes Agent](https://github.com/NousResearch/hermes-agent). One plugin, two
 backends, use either or both:
 
 - **Web search.** `web_search` gets Google's results: title, address and snippet for each result.
@@ -13,7 +13,7 @@ backends, use either or both:
 hermes plugins install serpbit/hermes-plugin-serpbit --enable
 ```
 
-Create a key at [app.serpbit.com/keys](https://app.serpbit.com/keys) and give it to Hermes as `SERPBIT_API_KEY`, with
+Create a key at [app.serpbit.com/keys](https://app.serpbit.com/keys?ref=github-hermes) and give it to Hermes as `SERPBIT_API_KEY`, with
 `hermes tools` or in `~/.hermes/.env`:
 
 ```bash
@@ -71,7 +71,7 @@ Optional. Set them next to the key.
   for a search, `POST /v1/browser/sessions` to open a session and `DELETE /v1/browser/sessions/{id}` to end it. The
   browser then loads the pages Hermes asks for through Serpbit's residential exits.
 - **Your data.** Serpbit receives your search queries and, through the browser, the pages Hermes opens and what it
-  types into them. Serpbit's privacy policy: [serpbit.com/privacy](https://serpbit.com/privacy/).
+  types into them. Serpbit's privacy policy: [serpbit.com/privacy](https://serpbit.com/privacy/?ref=github-hermes).
 - **CAPTCHA solving.** On by default: Serpbit's browser solves Turnstile and reCAPTCHA v2 widgets through a
   CAPTCHA-solving service, and each solve is billed as 1 MB of traffic. `SERPBIT_SOLVE_CAPTCHAS=false` turns it off.
 - **Saved profiles.** Read only by default. Cookies and logins are written back to a saved profile on Serpbit's side
@@ -87,7 +87,7 @@ Optional. Set them next to the key.
 
 The free plan has 1,000 credits a month with no card. A search is 1 credit, and a failed call is free. The browser is
 paid by traffic, from $2.19 a GB, with 1 GB free to try; the time a session is open costs nothing. Plans:
-[serpbit.com/pricing](https://serpbit.com/pricing/).
+[serpbit.com/pricing](https://serpbit.com/pricing/?ref=github-hermes).
 
 ## Tests
 

@@ -2,7 +2,7 @@
 
 Each Hermes browser task opens one session: a hosted Chrome on a residential connection in the country
 you pick. Hermes drives it over the session's CDP socket and ends it when the task ends. Serpbit bills
-the traffic a session moves, not the time it is open.
+the traffic a session moves: at least 1 MB, and at least 10 MB for each hour it is open.
 
 The two options with a cost or a lasting effect are always sent, never left to Serpbit's defaults:
 solve_captchas (on unless SERPBIT_SOLVE_CAPTCHAS=false; each solve is billed as 1 MB of traffic) and, with

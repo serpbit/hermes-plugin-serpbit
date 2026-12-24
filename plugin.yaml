@@ -1,5 +1,5 @@
 name: serpbit
-version: "0.1.1"
+version: "0.1.2"
 description: "Serpbit for Hermes: Google results for web_search, and a hosted Chrome on a residential connection for the browser tools. Requires SERPBIT_API_KEY (https://app.serpbit.com/keys)."
 author: Serpbit
 license: MIT

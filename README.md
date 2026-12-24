@@ -85,9 +85,14 @@ Optional. Set them next to the key.
 
 ## Price
 
-The free plan has 1,000 credits a month with no card. A search is 1 credit, and a failed call is free. The browser is
-paid by traffic, from $2.19 a GB, with 1 GB free to try; the time a session is open costs nothing. Plans:
-[serpbit.com/pricing](https://serpbit.com/pricing/?ref=github-hermes).
+10,000 credits are $1. You buy them once, from $10, and they don't expire. The free plan has 3,000 credits a month with
+no card, which is 1,000 searches.
+
+- **A search** is 3 credits, and a failed one is free.
+- **The browser** spends the same credits by traffic: 10,000 a GB, after 1 GB free to try. A session is billed at least
+  1 MB, and at least 10 MB for each hour it is open.
+
+All prices: [serpbit.com/pricing](https://serpbit.com/pricing/?ref=github-hermes).
 
 ## Tests
 

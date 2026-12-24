@@ -1,6 +1,6 @@
 """Serpbit Google search for Hermes' ``web_search`` (``web.search_backend: serpbit``).
 
-One call reads one Google results page, about ten results, and costs 1 Serpbit credit; failed calls are
+One call reads one Google results page, about ten results, and costs 3 Serpbit credits; failed calls are
 free. The page is Google's phone page: its links come as the sites' own addresses, where the desktop page
 now gives signed-out visitors many links through Google's redirect.
 
@@ -124,6 +124,6 @@ class SerpbitWebSearchProvider(WebSearchProvider):
         return {
             "name": self.display_name,
             "badge": "paid · free credits",
-            "tag": "Google results, 1 credit a page. Free plan: 1,000 credits a month.",
+            "tag": "Google results, 3 credits a page. Free plan: 3,000 credits a month.",
             "env_vars": [{"key": _api.KEY_ENV, "prompt": "Serpbit API key", "url": _api.KEYS_URL}],
         }

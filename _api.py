@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 KEY_ENV = "SERPBIT_API_KEY"
 KEYS_URL = "https://app.serpbit.com/keys"
@@ -25,7 +25,7 @@ _LANGUAGE = re.compile(r"[a-z]{2,3}(-[a-z0-9]{2,4})?")
 # What Serpbit's status codes mean for the user, by status.
 _HINTS = {
     401: f"Serpbit refused the key. Set {KEY_ENV} to a key from {KEYS_URL}.",
-    402: "This Serpbit account has nothing left for this call. Add credits or browser traffic at app.serpbit.com.",
+    402: "This Serpbit account has nothing left for this call. Add credits at app.serpbit.com.",
     429: "Too many Serpbit calls or sessions at once for this key. Wait a moment and retry.",
 }
 

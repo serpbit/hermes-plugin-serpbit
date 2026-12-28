@@ -43,9 +43,9 @@ Each Hermes browser task opens one Serpbit session and ends it when the task end
 the same way it drives a local Chrome. A session ends by itself after its time to live (15 minutes unless you set
 `SERPBIT_TTL`) or after 10 idle minutes. When a session has ended, Hermes opens a new one on its next browser call.
 
-- **CAPTCHAs.** The browser solves a Cloudflare Turnstile or reCAPTCHA v2 widget that is still unsolved a few seconds
-  after it shows. Each solve is billed as 1 MB of traffic, only when the page takes the answer. Set
-  `SERPBIT_SOLVE_CAPTCHAS=false` to leave CAPTCHAs to the agent.
+- **CAPTCHAs.** The browser solves the Cloudflare Turnstile and reCAPTCHA v2 widgets that show up on a page. Each solve is
+  billed as 1 MB of traffic, only when the page takes the answer. Set `SERPBIT_SOLVE_CAPTCHAS=false` to leave CAPTCHAs
+  to the agent.
 - **Saved profiles.** With `SERPBIT_PROFILE`, a session starts from that profile's cookies and logins. By default it
   does not save them back, so a Hermes task never changes the profile. Set `SERPBIT_PROFILE_SAVE=true` to save the
   session's cookies and logins into the profile when the session ends.
